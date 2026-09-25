@@ -13,15 +13,15 @@ graph_generator_node:
     
     # Graph building parameters
     # Maximum BFS propagation budget for each source
-    max_steps: 10
+    max_steps: 5
     
     # Enable entrance node creation when a source's budget is exhausted
     # If false, budget is silently reset without creating nodes
-    find_entrances: true
-    cluster_nodes: true
-    prune: true
-    stagger_points: false
+    find_entrances: false
+    cluster_nodes: false
+    prune: false
+    stagger_points: true
     cluster_radius: 3.0
     
-    robot_radius: 20.0
+    robot_radius: 10.0
     max_entrance_distance: 10
