@@ -10,6 +10,7 @@ find_package(rclcpp_components REQUIRED)
 find_package(nav_msgs REQUIRED)
 find_package(visualization_msgs REQUIRED)
 find_package(geometry_msgs REQUIRED)
+find_package(std_msgs REQUIRED)
 find_package(OpenCV REQUIRED)
 
 # Shared library for SkeletonGraphBuilder (depends on rclcpp for debug logging)
@@ -21,13 +22,10 @@ target_include_directories(skeleton_graph_builder PUBLIC
   $<INSTALL_INTERFACE:include>
   ${OpenCV_INCLUDE_DIRS}
 )
-target_link_libraries(skeleton_graph_builder
+target_link_libraries(skeleton_graph_builder PUBLIC
   ${OpenCV_LIBRARIES}
+  rclcpp::rclcpp
 )
-
-ament_target_dependencies(skeleton_graph_builder 
-  rclcpp 
-) 
 
 # Shared library for the ROS2 component
 add_library(graph_generator_node_lib SHARED
@@ -38,16 +36,15 @@ target_include_directories(graph_generator_node_lib PUBLIC
   $<INSTALL_INTERFACE:include>
   ${OpenCV_INCLUDE_DIRS}
 )
-target_link_libraries(graph_generator_node_lib
+target_link_libraries(graph_generator_node_lib PUBLIC
   skeleton_graph_builder
   ${OpenCV_LIBRARIES}
-)
-ament_target_dependencies(graph_generator_node_lib
-  rclcpp
-  rclcpp_components
-  nav_msgs
-  visualization_msgs
-  geometry_msgs
+  rclcpp::rclcpp
+  rclcpp_components::component
+  ${nav_msgs_TARGETS}
+  ${visualization_msgs_TARGETS}
+  ${geometry_msgs_TARGETS}
+  ${std_msgs_TARGETS}
 )
 
 # Register ROS2 component and create executable
